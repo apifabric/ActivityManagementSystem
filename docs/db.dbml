@@ -1,0 +1,27 @@
+// Copy this text, paste to https://dbdiagram.io/d
+// Or, https://databasediagram.com/app
+// Or, view in VSCode with extension: "DBML Live Preview"
+
+Project DBML {
+  Note: '''
+ActivityLog: Logs the activities performed.
+ActivityType: Describes different types of activities.
+'''
+}
+
+Table ActivityLog {
+    id INTEGER [primary key]
+    activity_type_id INTEGER 
+    timestamp DATETIME 
+    details VARCHAR 
+    }
+
+Table ActivityType {
+    id INTEGER [primary key]
+    name VARCHAR 
+    }
+
+
+
+// Relationships
+    Ref: ActivityLog.(activity_type_id) < ActivityType.(id)

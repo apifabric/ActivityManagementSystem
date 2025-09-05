@@ -1,0 +1,84 @@
+"graphics": []
+"models":
+- "classname": |-
+    ActivityType
+  "code": |-
+    class ActivityType(Base):
+        __tablename__ = 'activity_type'
+
+        id = Column(Integer, primary_key=True, autoincrement=True)
+        name = Column(String, nullable=True)
+  "description": |-
+    Describes different types of activities.
+  "name": |-
+    ActivityType
+- "classname": |-
+    ActivityLog
+  "code": |-
+    class ActivityLog(Base):
+        __tablename__ = 'activity_log'
+
+        id = Column(Integer, primary_key=True, autoincrement=True)
+        activity_type_id = Column(Integer, ForeignKey('activity_type.id', ondelete="CASCADE"), nullable=True)
+        timestamp = Column(DateTime, nullable=True)
+        details = Column(String, nullable=True)
+  "description": |-
+    Logs the activities performed.
+  "name": |-
+    ActivityLog
+"name": |-
+  ActivityManagementSystem
+"rules": []
+"test_data": |
+  activity_type1 = ActivityType(id=1, name="Login")
+  activity_type2 = ActivityType(id=2, name="Logout")
+  activity_type3 = ActivityType(id=3, name="File Upload")
+  activity_type4 = ActivityType(id=4, name="File Download")
+
+  activity_log1 = ActivityLog(id=1, activity_type_id=1, timestamp=datetime(2023, 1, 1, 12, 0), details="User logged in")
+  activity_log2 = ActivityLog(id=2, activity_type_id=2, timestamp=datetime(2023, 1, 2, 8, 30), details="User logged out")
+  activity_log3 = ActivityLog(id=3, activity_type_id=3, timestamp=datetime(2023, 1, 3, 14, 15), details="File uploaded: report.pdf")
+  activity_log4 = ActivityLog(id=4, activity_type_id=4, timestamp=datetime(2023, 1, 4, 9, 45), details="File downloaded: data.csv")
+"test_data_rows":
+- "code": |-
+    activity_type1 = ActivityType(id=1, name="Login")
+  "test_data_row_variable": |-
+    activity_type1
+- "code": |-
+    activity_type2 = ActivityType(id=2, name="Logout")
+  "test_data_row_variable": |-
+    activity_type2
+- "code": |-
+    activity_type3 = ActivityType(id=3, name="File Upload")
+  "test_data_row_variable": |-
+    activity_type3
+- "code": |-
+    activity_type4 = ActivityType(id=4, name="File Download")
+  "test_data_row_variable": |-
+    activity_type4
+- "code": |-
+    activity_log1 = ActivityLog(id=1, activity_type_id=1, timestamp=datetime(2023, 1, 1, 12, 0), details="User logged in")
+  "test_data_row_variable": |-
+    activity_log1
+- "code": |-
+    activity_log2 = ActivityLog(id=2, activity_type_id=2, timestamp=datetime(2023, 1, 2, 8, 30), details="User logged out")
+  "test_data_row_variable": |-
+    activity_log2
+- "code": |-
+    activity_log3 = ActivityLog(id=3, activity_type_id=3, timestamp=datetime(2023, 1, 3, 14, 15), details="File uploaded: report.pdf")
+  "test_data_row_variable": |-
+    activity_log3
+- "code": |-
+    activity_log4 = ActivityLog(id=4, activity_type_id=4, timestamp=datetime(2023, 1, 4, 9, 45), details="File downloaded: data.csv")
+  "test_data_row_variable": |-
+    activity_log4
+"test_data_sqlite": |-
+  INSERT INTO activity_type (id, name) VALUES (1, 'Login');
+  INSERT INTO activity_type (id, name) VALUES (2, 'Logout');
+  INSERT INTO activity_type (id, name) VALUES (3, 'File Upload');
+  INSERT INTO activity_type (id, name) VALUES (4, 'File Download');
+
+  INSERT INTO activity_log (id, activity_type_id, timestamp, details) VALUES (1, 1, '2023-01-01 12:00:00', 'User logged in');
+  INSERT INTO activity_log (id, activity_type_id, timestamp, details) VALUES (2, 2, '2023-01-02 08:30:00', 'User logged out');
+  INSERT INTO activity_log (id, activity_type_id, timestamp, details) VALUES (3, 3, '2023-01-03 14:15:00', 'File uploaded: report.pdf');
+  INSERT INTO activity_log (id, activity_type_id, timestamp, details) VALUES (4, 4, '2023-01-04 09:45:00', 'File downloaded: data.csv');

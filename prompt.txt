@@ -1,0 +1,3 @@
+create a 2 table system that has activityLog and a parent table activityType with a cascade delete
+.
+Create at least 2 tables (models)

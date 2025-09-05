@@ -1,0 +1,48 @@
+{
+    "tool_type": "json-api",
+    "schema_version": "1.0",
+    "base_url": "http://localhost:5656/api",
+    "description": "API Logic Project: ActivityManagementSystem",
+    "resources": [
+        {
+            "name": "ActivityLog",
+            "path": "/ActivityLog",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "activity_type_id",
+                "timestamp",
+                "details"
+            ],
+            "filterable": [
+                "id",
+                "activity_type_id",
+                "timestamp",
+                "details"
+            ]
+        },
+        {
+            "name": "ActivityType",
+            "path": "/ActivityType",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "name"
+            ],
+            "filterable": [
+                "id",
+                "name"
+            ]
+        }
+    ]
+}
